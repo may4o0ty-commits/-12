@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой Детокс — Верни себе жизнь</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: #f7f5f0; color: #3d4a47; line-height: 1.7; overflow-x: hidden; }
+
+        nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(247, 245, 240, 0.95); backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(127, 169, 155, 0.08); z-index: 100; padding: 18px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: 600; color: #7fa99b; }
+        .nav-links { display: flex; gap: 30px; list-style: none; flex-wrap: wrap; }
+        .nav-links a { color: #6b7d78; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.4s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 50%; width: 0; height: 2px; background: #7fa99b; transition: all 0.4s; transform: translateX(-50%); }
+        .nav-links a:hover { color: #7fa99b; }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hero { width: calc(100% - 40px); margin: 20px auto 0; min-height: calc(100vh - 20px); background: linear-gradient(135deg, #a8c5d6 0%, #b8d4c2 50%, #d4e4dc 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 100px 20px 60px; position: relative; overflow: hidden; border-radius: 0 0 40px 40px; }
+        .floating-element { position: absolute; opacity: 0.3; animation: float 20s ease-in-out infinite; pointer-events: none; font-size: 60px; }
+        .floating-element:nth-child(1) { top: 15%; left: 10%; }
+        .floating-element:nth-child(2) { top: 60%; right: 15%; animation-delay: -5s; font-size: 50px; }
+        .floating-element:nth-child(3) { bottom: 20%; left: 20%; animation-delay: -10s; font-size: 45px; }
+        .floating-element:nth-child(4) { top: 30%; right: 25%; animation-delay: -15s; font-size: 55px; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(30px, -30px) rotate(5deg); } 50% { transform: translate(-20px, 20px) rotate(-5deg); } 75% { transform: translate(20px, 10px) rotate(3deg); } }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; animation: fadeInUp 1.5s ease-out; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .hero h1 { font-size: 56px; margin-bottom: 25px; font-weight: 300; color: #3d4a47; }
+        .hero p { font-size: 20px; margin-bottom: 45px; color: #5a6b66; font-weight: 300; }
+        .hero-btn { display: inline-block; background: rgba(255, 255, 255, 0.7); color: #5a7d70; padding: 16px 45px; border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 16px; transition: all 0.5s; box-shadow: 0 8px 30px rgba(127, 169, 155, 0.2); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .hero-btn:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.9); }
+
+        section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 42px; text-align: center; margin-bottom: 20px; color: #3d4a47; font-weight: 300; }
+        .section-subtitle { text-align: center; color: #6b7d78; font-size: 18px; margin-bottom: 70px; max-width: 700px; margin-left: auto; margin-right: auto; font-weight: 300; }
+        .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 1s ease-out, transform 1s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+        .about-text h3 { font-size: 28px; margin-bottom: 25px; color: #7fa99b; font-weight: 400; }
+        .about-text p { font-size: 16px; margin-bottom: 18px; color: #5a6b66; }
+        .about-image { background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); border-radius: 30px; padding: 80px; text-align: center; box-shadow: 0 25px 60px rgba(127, 169, 155, 0.2); display: flex; align-items: center; justify-content: center; min-height: 300px; transition: transform 0.6s; }
+        .about-image:hover { transform: scale(1.02) rotate(-1deg); }
+        .about-image svg { width: 200px; }
+
+        .signs-section { background: white; border-radius: 30px; padding: 70px 50px; box-shadow: 0 10px 50px rgba(127, 169, 155, 0.08); }
+        .signs-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 50px; }
+        .sign-card { background: #f7f5f0; padding: 30px; border-radius: 20px; border-left: 3px solid #a8c5b8; transition: all 0.5s; display: flex; align-items: flex-start; gap: 20px; width: calc(33.333% - 17px); min-width: 300px; max-width: 350px; }
+        .sign-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(127, 169, 155, 0.15); background: white; border-left-color: #7fa99b; }
+        .sign-icon { width: 50px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(127, 169, 155, 0.1); }
+        .sign-icon svg { width: 32px; height: 32px; }
+        .sign-card-content { flex: 1; }
+        .sign-card h4 { font-size: 18px; margin-bottom: 8px; color: #3d4a47; font-weight: 500; }
+        .sign-card p { color: #6b7d78; font-size: 14px; }
+
+        .why-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .why-card { background: white; padding: 40px 35px; border-radius: 25px; box-shadow: 0 10px 40px rgba(127, 169, 155, 0.08); transition: all 0.5s; text-align: center; width: 320px; }
+        .why-card:hover { transform: translateY(-10px); box-shadow: 0 25px 60px rgba(127, 169, 155, 0.2); }
+        .why-icon { width: 80px; height: 80px; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); }
+        .why-icon svg { width: 45px; height: 45px; }
+        .why-card h3 { font-size: 20px; margin-bottom: 15px; color: #3d4a47; font-weight: 500; }
+        .why-card p { color: #6b7d78; font-size: 15px; }
+
+        .test-section { background: linear-gradient(135deg, #e8f0ec 0%, #d4e4dc 100%); border-radius: 40px; padding: 90px 50px; margin: 40px auto; max-width: 1200px; position: relative; overflow: hidden; }
+        .test-section::before { content: ''; position: absolute; top: -30%; left: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(168, 197, 214, 0.3) 0%, transparent 70%); border-radius: 50%; animation: pulse 10s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.3); opacity: 0.8; } }
+        .test-container { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+        .test-progress { background: rgba(255, 255, 255, 0.5); height: 8px; border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        .test-progress-bar { height: 100%; background: linear-gradient(90deg, #7fa99b 0%, #a8c5d6 100%); border-radius: 10px; transition: width 0.5s; width: 0%; }
+        .test-question-counter { text-align: center; color: #5a7d70; font-size: 14px; margin-bottom: 15px; font-weight: 500; }
+        .test-question { background: rgba(255, 255, 255, 0.85); padding: 40px; border-radius: 25px; box-shadow: 0 10px 40px rgba(127, 169, 155, 0.15); border: 1px solid rgba(255, 255, 255, 0.8); }
+        .test-question h3 { font-size: 22px; margin-bottom: 30px; color: #3d4a47; font-weight: 500; text-align: center; }
+        .test-options { display: flex; flex-direction: column; gap: 12px; }
+        .test-option { background: white; border: 2px solid #e0e8e4; padding: 16px 22px; border-radius: 15px; cursor: pointer; font-size: 15px; color: #3d4a47; transition: all 0.3s; text-align: left; }
+        .test-option:hover { border-color: #7fa99b; background: #f0f7f4; transform: translateX(5px); }
+        .test-option.selected { border-color: #7fa99b; background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; }
+        .test-result { background: rgba(255, 255, 255, 0.9); padding: 50px 40px; border-radius: 25px; box-shadow: 0 15px 50px rgba(127, 169, 155, 0.2); text-align: center; display: none; border: 1px solid rgba(255, 255, 255, 0.8); }
+        .test-result.visible { display: block; animation: fadeInUp 0.6s ease-out; }
+        .result-emoji { margin-bottom: 20px; display: flex; justify-content: center; }
+        .result-emoji svg { width: 100px; height: 100px; }
+        .result-title { font-size: 28px; margin-bottom: 15px; color: #3d4a47; font-weight: 500; }
+        .result-score { font-size: 48px; font-weight: 300; color: #7fa99b; margin-bottom: 20px; }
+        .result-description { font-size: 16px; color: #5a6b66; margin-bottom: 30px; }
+        .result-recommendations { background: rgba(127, 169, 155, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; text-align: left; }
+        .result-recommendations h4 { color: #5a7d70; margin-bottom: 15px; font-size: 16px; }
+        .result-recommendations ul { list-style: none; }
+        .result-recommendations li { padding: 8px 0 8px 25px; position: relative; color: #3d4a47; font-size: 14px; }
+        .result-recommendations li:before { content: "🌿"; position: absolute; left: 0; }
+        .test-restart-btn { background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; border: none; padding: 14px 35px; border-radius: 50px; font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.4s; box-shadow: 0 8px 25px rgba(127, 169, 155, 0.3); }
+        .test-restart-btn:hover { transform: translateY(-3px); }
+
+        .benefits-section { background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); border-radius: 40px; padding: 90px 50px; margin: 40px auto; max-width: 1200px; position: relative; overflow: hidden; }
+        .benefits-section::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); border-radius: 50%; animation: pulse 8s ease-in-out infinite; }
+        .benefits-section .section-title, .benefits-section .section-subtitle { position: relative; z-index: 1; }
+        .benefits-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+        .benefit-item { background: rgba(255, 255, 255, 0.75); padding: 25px 30px; border-radius: 20px; display: flex; align-items: center; gap: 18px; transition: all 0.5s; border: 1px solid rgba(255, 255, 255, 0.8); min-width: 280px; max-width: 320px; }
+        .benefit-item:hover { background: rgba(255, 255, 255, 0.95); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(127, 169, 155, 0.2); }
+        .benefit-icon { width: 45px; height: 45px; flex-shrink: 0; }
+        .benefit-icon svg { width: 100%; height: 100%; }
+        .benefit-item span:last-child { font-size: 15px; color: #3d4a47; }
+
+        .cta-section { text-align: center; padding: 100px 20px; }
+        .cta-section h2 { font-size: 38px; margin-bottom: 20px; color: #3d4a47; font-weight: 300; }
+        .cta-section p { font-size: 18px; color: #6b7d78; margin-bottom: 35px; }
+        .cta-btn { background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; padding: 18px 50px; border-radius: 50px; border: none; font-weight: 500; font-size: 16px; cursor: pointer; transition: all 0.5s; box-shadow: 0 10px 35px rgba(127, 169, 155, 0.3); }
+        .cta-btn:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(127, 169, 155, 0.4); }
+
+        footer { background: #3d4a47; color: #d4e4dc; text-align: center; padding: 40px 20px; }
+        footer p { opacity: 0.8; font-size: 14px; }
+
+        /* ЧАТ-БОТ */
+        .chat-overlay { position: fixed; inset: 0; background: rgba(61, 74, 71, 0.4); backdrop-filter: blur(8px); z-index: 997; display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .chat-overlay.active { display: block; opacity: 1; }
+        .chat-window-fullscreen { position: fixed; top: 30px; left: 30px; right: 30px; bottom: 30px; background: #f7f5f0; border-radius: 30px; box-shadow: 0 30px 80px rgba(61, 74, 71, 0.3); display: none; flex-direction: column; overflow: hidden; z-index: 998; border: 1px solid rgba(127, 169, 155, 0.15); opacity: 0; transform: scale(0.95); transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .chat-window-fullscreen.active { display: flex; opacity: 1; transform: scale(1); }
+        .chat-fs-header { background: linear-gradient(135deg, #a8c5d6 0%, #b8d4c2 100%); padding: 25px 35px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-fs-header-left { display: flex; align-items: center; gap: 15px; }
+        .chat-fs-avatar { width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center; font-size: 24px; animation: avatarPulse 3s ease-in-out infinite; }
+        @keyframes avatarPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+        .chat-fs-header-text h3 { font-size: 22px; color: #3d4a47; font-weight: 600; }
+        .chat-fs-header-text p { font-size: 13px; color: #5a6b66; opacity: 0.8; }
+        .chat-fs-close-btn { width: 45px; height: 45px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); border: none; cursor: pointer; font-size: 20px; color: #3d4a47; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .chat-fs-close-btn:hover { background: rgba(255, 255, 255, 0.6); transform: rotate(90deg); }
+        .chat-tabs { display: flex; background: white; border-bottom: 1px solid rgba(127, 169, 155, 0.15); padding: 0 30px; overflow-x: auto; flex-shrink: 0; }
+        .chat-tab { padding: 16px 25px; border: none; background: none; cursor: pointer; font-size: 14px; font-weight: 500; color: #8a9a95; border-bottom: 3px solid transparent; transition: all 0.3s; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+        .chat-tab:hover { color: #7fa99b; background: rgba(127, 169, 155, 0.05); }
+        .chat-tab.active { color: #5a7d70; border-bottom-color: #7fa99b; background: rgba(127, 169, 155, 0.08); }
+        .chat-tab .tab-emoji { display: inline-block; transition: transform 0.3s; }
+        .chat-tab:hover .tab-emoji { transform: scale(1.2) rotate(-10deg); }
+
+        .chat-tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: none;
+            position: relative;
+        }
+        .chat-tab-content.active {
+            display: block;
+            animation: tabFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-messages-area { flex: 1; overflow-y: auto; padding: 25px 30px; background: #f7f5f0; }
+        .message { margin-bottom: 18px; display: flex; animation: messageSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; opacity: 0; }
+        @keyframes messageSlideIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .message.bot { justify-content: flex-start; }
+        .message.user { justify-content: flex-end; }
+        .message-content { max-width: 75%; padding: 15px 22px; border-radius: 22px; line-height: 1.6; font-size: 15px; }
+        .message.bot .message-content { background: white; color: #3d4a47; border-bottom-left-radius: 6px; box-shadow: 0 3px 15px rgba(127, 169, 155, 0.1); animation: messagePop 0.4s ease-out; }
+        .message.user .message-content { background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; border-bottom-right-radius: 6px; animation: messagePop 0.4s ease-out; }
+        @keyframes messagePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .typing-indicator { display: flex; gap: 6px; padding: 15px 22px; background: white; border-radius: 22px; width: fit-content; box-shadow: 0 3px 15px rgba(127, 169, 155, 0.1); }
+        .typing-indicator span { width: 8px; height: 8px; background: #a8c5b8; border-radius: 50%; animation: typingWave 1.4s ease-in-out infinite; }
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingWave {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-10px); opacity: 1; background: #7fa99b; }
+        }
+
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .bot-card { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(127, 169, 155, 0.1); transition: all 0.4s; border: 1px solid rgba(127, 169, 155, 0.1); opacity: 0; animation: cardReveal 0.6s ease-out forwards; }
+        .bot-card:nth-child(1) { animation-delay: 0.05s; }
+        .bot-card:nth-child(2) { animation-delay: 0.1s; }
+        .bot-card:nth-child(3) { animation-delay: 0.15s; }
+        .bot-card:nth-child(4) { animation-delay: 0.2s; }
+        .bot-card:nth-child(5) { animation-delay: 0.25s; }
+        .bot-card:nth-child(6) { animation-delay: 0.3s; }
+        .bot-card:nth-child(7) { animation-delay: 0.35s; }
+        .bot-card:nth-child(8) { animation-delay: 0.4s; }
+        .bot-card:nth-child(9) { animation-delay: 0.45s; }
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .bot-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(127, 169, 155, 0.2); }
+        .bot-card-icon { width: 55px; height: 55px; border-radius: 15px; background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 15px; transition: transform 0.4s; }
+        .bot-card:hover .bot-card-icon { transform: rotate(-10deg) scale(1.1); }
+        .bot-card h4 { font-size: 17px; color: #3d4a47; margin-bottom: 8px; font-weight: 600; }
+        .bot-card p { font-size: 13px; color: #6b7d78; line-height: 1.6; }
+        .bot-card-action { display: inline-block; margin-top: 15px; padding: 8px 20px; background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; border: none; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .bot-card-action:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(127, 169, 155, 0.3); }
+
+        /* ДЫХАТЕЛЬНОЕ УПРАЖНЕНИЕ */
+        .breathing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            padding: 40px 20px;
+        }
+        .breathing-title {
+            font-size: 28px;
+            color: #3d4a47;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .breathing-subtitle {
+            font-size: 16px;
+            color: #6b7d78;
+            margin-bottom: 40px;
+        }
+        .breathing-circle-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .breathing-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%);
+            box-shadow: 0 10px 40px rgba(127, 169, 155, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .breathing-circle.inhale {
+            width: 260px;
+            height: 260px;
+            background: linear-gradient(135deg, #7fa99b 0%, #a8c5d6 100%);
+        }
+        .breathing-circle.hold {
+            width: 260px;
+            height: 260px;
+            background: linear-gradient(135deg, #a8c5d6 0%, #b8d4c2 100%);
+        }
+        .breathing-circle.exhale {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%);
+        }
+        .breathing-phase {
+            font-size: 24px;
+            color: white;
+            font-weight: 500;
+            text-align: center;
+        }
+        .breathing-timer {
+            font-size: 48px;
+            color: white;
+            font-weight: 300;
+            margin-top: 5px;
+        }
+        .breathing-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .breathing-btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .breathing-btn-primary {
+            background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(127, 169, 155, 0.3);
+        }
+        .breathing-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(127, 169, 155, 0.4);
+        }
+        .breathing-btn-secondary {
+            background: white;
+            color: #5a7d70;
+            border: 1.5px solid #a8c5b8;
+        }
+        .breathing-btn-secondary:hover {
+            background: #f0f7f4;
+        }
+        .breathing-info {
+            text-align: center;
+            color: #6b7d78;
+            font-size: 14px;
+        }
+        .breathing-cycles {
+            font-size: 18px;
+            color: #7fa99b;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .breathing-instructions {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 20px rgba(127, 169, 155, 0.1);
+            max-width: 500px;
+        }
+        .breathing-instructions h4 {
+            color: #3d4a47;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .breathing-instructions ul {
+            list-style: none;
+        }
+        .breathing-instructions li {
+            padding: 8px 0;
+            color: #5a6b66;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .breathing-instructions li:last-child {
+            border-bottom: none;
+        }
+        .breathing-instructions li:before {
+            content: "🌿 ";
+        }
+
+        .timer-display { text-align: center; padding: 40px; }
+        .timer-circle { width: 200px; height: 200px; border-radius: 50%; background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; box-shadow: 0 15px 40px rgba(127, 169, 155, 0.3); }
+        .timer-circle-inner { width: 180px; height: 180px; border-radius: 50%; background: #f7f5f0; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .timer-value { font-size: 42px; font-weight: 300; color: #3d4a47; }
+        .timer-label { font-size: 13px; color: #8a9a95; margin-top: 5px; }
+        .timer-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .timer-btn { padding: 12px 28px; border-radius: 25px; border: none; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .timer-btn-primary { background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; box-shadow: 0 5px 20px rgba(127, 169, 155, 0.3); }
+        .timer-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(127, 169, 155, 0.4); }
+        .timer-btn-secondary { background: white; color: #5a7d70; border: 1.5px solid #a8c5b8; }
+        .timer-presets { display: flex; gap: 10px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+        .preset-btn { padding: 8px 18px; border-radius: 20px; border: 1.5px solid #d0ddd6; background: white; color: #5a7d70; font-size: 13px; cursor: pointer; transition: all 0.3s; }
+        .preset-btn:hover, .preset-btn.active { border-color: #7fa99b; background: rgba(127, 169, 155, 0.1); transform: translateY(-2px); }
+
+        .diary-input-area { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(127, 169, 155, 0.1); margin-bottom: 25px; }
+        .diary-textarea { width: 100%; min-height: 120px; border: 2px solid #e0e8e4; border-radius: 15px; padding: 15px; font-size: 15px; font-family: inherit; resize: vertical; outline: none; color: #3d4a47; transition: border-color 0.3s; }
+        .diary-textarea:focus { border-color: #7fa99b; box-shadow: 0 0 0 3px rgba(127, 169, 155, 0.1); }
+        .diary-actions { display: flex; gap: 12px; margin-top: 15px; align-items: center; flex-wrap: wrap; }
+        .mood-selector { display: flex; gap: 8px; }
+        .mood-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #e0e8e4; background: white; font-size: 20px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; }
+        .mood-btn:hover, .mood-btn.selected { border-color: #7fa99b; background: rgba(127, 169, 155, 0.1); transform: scale(1.15); }
+        .diary-save-btn { padding: 10px 25px; background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); color: white; border: none; border-radius: 20px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .diary-save-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(127, 169, 155, 0.3); }
+        .diary-entries { display: flex; flex-direction: column; gap: 15px; }
+        .diary-entry { background: white; border-radius: 15px; padding: 20px; box-shadow: 0 3px 15px rgba(127, 169, 155, 0.08); border-left: 3px solid #a8c5b8; animation: cardReveal 0.5s ease-out; }
+        .diary-entry-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .diary-entry-date { font-size: 12px; color: #8a9a95; }
+        .diary-entry-mood { font-size: 22px; }
+        .diary-entry-text { font-size: 14px; color: #5a6b66; }
+        .diary-delete-btn { background: none; border: none; color: #cc8a8a; cursor: pointer; font-size: 16px; transition: transform 0.3s; }
+        .diary-delete-btn:hover { transform: scale(1.2); color: #e53e3e; }
+
+        .quote-card { background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); border-radius: 25px; padding: 40px; text-align: center; margin-bottom: 25px; position: relative; overflow: hidden; transition: all 0.4s; }
+        .quote-card:hover { transform: scale(1.02); }
+        .quote-card::before { content: '"'; position: absolute; top: -20px; left: 20px; font-size: 120px; color: rgba(255, 255, 255, 0.2); font-family: Georgia, serif; }
+        .quote-text { font-size: 20px; color: #3d4a47; font-weight: 300; line-height: 1.6; position: relative; z-index: 1; font-style: italic; }
+        .quote-author { font-size: 14px; color: #5a7d70; margin-top: 15px; font-weight: 500; }
+        .new-quote-btn { display: block; margin: 0 auto; padding: 12px 30px; background: white; color: #5a7d70; border: 1.5px solid #a8c5b8; border-radius: 25px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+        .new-quote-btn:hover { background: #7fa99b; color: white; transform: translateY(-2px); }
+
+        .book-card { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(127, 169, 155, 0.1); transition: all 0.4s; border: 1px solid rgba(127, 169, 155, 0.1); text-decoration: none; display: block; }
+        .book-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(127, 169, 155, 0.2); }
+        .book-icon { width: 55px; height: 55px; border-radius: 15px; background: linear-gradient(135deg, #b8d4c2 0%, #a8c5d6 100%); display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 15px; }
+        .book-card h4 { font-size: 17px; color: #3d4a47; margin-bottom: 8px; font-weight: 600; }
+        .book-card p { font-size: 13px; color: #6b7d78; line-height: 1.6; margin-bottom: 12px; }
+        .book-link { color: #7fa99b; font-size: 13px; font-weight: 500; }
+        .book-link:hover { text-decoration: underline; }
+
+        .chat-input-area { padding: 20px 30px; background: white; border-top: 1px solid rgba(127, 169, 155, 0.1); display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+        .chat-input { flex: 1; padding: 14px 20px; border: 2px solid #e0e8e4; border-radius: 25px; font-size: 15px; outline: none; font-family: inherit; color: #3d4a47; transition: all 0.3s; }
+        .chat-input:focus { border-color: #7fa99b; box-shadow: 0 0 0 3px rgba(127, 169, 155, 0.1); }
+        .chat-send-btn { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); border: none; color: white; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .chat-send-btn:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 5px 15px rgba(127, 169, 155, 0.3); }
+
+        .chat-messages-area::-webkit-scrollbar, .chat-tab-content::-webkit-scrollbar { width: 6px; }
+        .chat-messages-area::-webkit-scrollbar-thumb, .chat-tab-content::-webkit-scrollbar-thumb { background: #a8c5b8; border-radius: 3px; }
+
+        .chat-fab { position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #7fa99b 0%, #a8c5b8 100%); border: none; color: white; font-size: 30px; cursor: pointer; box-shadow: 0 12px 40px rgba(127, 169, 155, 0.4); z-index: 996; transition: all 0.5s; display: flex; align-items: center; justify-content: center; animation: fabBounce 3s ease-in-out infinite; }
+        @keyframes fabBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .chat-fab:hover { animation: none; transform: scale(1.12) rotate(5deg); }
+        .chat-fab.hidden { transform: scale(0); opacity: 0; pointer-events: none; }
+
+        @media (max-width: 768px) {
+            .hero { width: calc(100% - 20px); margin: 10px auto 0; border-radius: 0 0 25px 25px; }
+            .hero h1 { font-size: 36px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .section-title { font-size: 30px; }
+            .nav-links { display: none; }
+            section { padding: 60px 20px; }
+            .sign-card { width: 100%; max-width: 100%; }
+            .why-card { width: 100%; }
+            .chat-window-fullscreen { top: 15px; left: 15px; right: 15px; bottom: 15px; border-radius: 20px; }
+            .chat-fs-header { padding: 18px 20px; }
+            .chat-fs-header-text h3 { font-size: 18px; }
+            .chat-tabs { padding: 0 15px; }
+            .chat-tab { padding: 12px 15px; font-size: 12px; }
+            .chat-tab-content { padding: 20px 15px; }
+            .chat-messages-area { padding: 15px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .chat-fab { bottom: 20px; right: 20px; width: 60px; height: 60px; font-size: 26px; }
+            .breathing-circle-wrapper { width: 220px; height: 220px; }
+            .breathing-circle.inhale, .breathing-circle.hold { width: 200px; height: 200px; }
+            .breathing-circle.exhale { width: 100px; height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌿 Digital Detox</div>
+            <ul class="nav-links">
+                <li><a href="#about">Что это</a></li>
+                <li><a href="#signs">Признаки</a></li>
+                <li><a href="#why">Почему важно</a></li>
+                <li><a href="#test">Тест</a></li>
+                <li><a href="#benefits">Преимущества</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="floating-element">🍃</div>
+        <div class="floating-element">☁️</div>
+        <div class="floating-element">🌿</div>
+        <div class="floating-element">🌸</div>
+        <div class="hero-content">
+            <h1>Верни себе жизнь</h1>
+            <p>Цифровой мир захватил наше внимание. Пришло время сделать шаг назад — к себе, к близким, к настоящей жизни.</p>
+            <a href="#about" class="hero-btn">Узнать больше ↓</a>
+        </div>
+    </section>
+
+    <section id="about" class="fade-in">
+        <h2 class="section-title">Что такое цифровой детокс?</h2>
+        <p class="section-subtitle">Осознанный отказ от использования цифровых устройств</p>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Освобождение от зависимости</h3>
+                <p><strong>Цифровой детокс</strong> — это период времени, в течение которого человек добровольно ограничивает или полностью прекращает использование смартфонов, социальных сетей, компьютеров и других цифровых устройств.</p>
+                <p>Это не про то, чтобы навсегда отказаться от технологий. Это про <strong>осознанное отношение</strong> к ним и возвращение контроля над своим временем.</p>
+                <p>Средний человек проверяет телефон <strong>96 раз в день</strong> — то есть примерно раз в 10 минут бодрствования. Задумайтесь: сколько жизни уходит в экран?</p>
+            </div>
+            <div class="about-image">
+                <svg viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="15" width="40" height="70" rx="5" fill="#2d3748" stroke="#1a202c" stroke-width="2"/>
+                    <rect x="14" y="22" width="32" height="50" fill="#4299e1"/>
+                    <rect x="14" y="22" width="32" height="12" fill="#3182ce"/>
+                    <rect x="18" y="38" width="12" height="12" rx="2" fill="#63b3ed"/>
+                    <rect x="34" y="38" width="12" height="12" rx="2" fill="#63b3ed"/>
+                    <rect x="18" y="54" width="12" height="12" rx="2" fill="#63b3ed"/>
+                    <rect x="34" y="54" width="12" height="12" rx="2" fill="#63b3ed"/>
+                    <circle cx="30" cy="78" r="3" fill="#718096"/>
+                    <rect x="70" y="35" width="50" height="30" rx="3" fill="#3182ce"/>
+                    <path d="M85 50 L105 50 M100 45 L105 50 L100 55" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="160" cy="45" r="25" fill="#48bb78"/>
+                    <circle cx="145" cy="55" r="18" fill="#38a169"/>
+                    <circle cx="175" cy="55" r="18" fill="#38a169"/>
+                    <circle cx="160" cy="35" r="18" fill="#68d391"/>
+                    <rect x="155" y="70" width="10" height="20" fill="#8b5e3c"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="signs" class="fade-in">
+        <div class="signs-section">
+            <h2 class="section-title">Признаки цифровой зависимости</h2>
+            <p class="section-subtitle">Если вы узнали себя хотя бы в 3 пунктах — пора действовать</p>
+            <div class="signs-grid">
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><rect x="10" y="4" width="12" height="24" rx="2" fill="#4299e1" stroke="#2b6cb0" stroke-width="1.5"/><rect x="12" y="7" width="8" height="16" fill="#63b3ed"/><path d="M6 12 Q4 16 6 20" stroke="#718096" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M26 12 Q28 16 26 20" stroke="#718096" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><div class="sign-card-content"><h4>Фантомные вибрации</h4><p>Вам кажется, что телефон вибрирует, хотя он молчит</p></div></div>
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="12" fill="#fbd38d" stroke="#d69e2e" stroke-width="1.5"/><circle cx="12" cy="14" r="1.5" fill="#2d3748"/><circle cx="20" cy="14" r="1.5" fill="#2d3748"/><path d="M12 20 Q16 17 20 20" stroke="#2d3748" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div><div class="sign-card-content"><h4>Тревога без телефона</h4><p>Паника, когда забыли гаджет дома или сел аккумулятор</p></div></div>
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M8 20 Q8 12 16 12 Q20 12 22 14" stroke="#ecc94b" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="10" cy="18" r="1" fill="#ecc94b"/><circle cx="20" cy="10" r="1" fill="#ecc94b"/><circle cx="24" cy="16" r="1" fill="#ecc94b"/></svg></div><div class="sign-card-content"><h4>Скроллинг перед сном</h4><p>Не можете уснуть без "ещё 5 минут" в телефоне</p></div></div>
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="12" cy="16" r="6" fill="none" stroke="#4a5568" stroke-width="2"/><circle cx="20" cy="16" r="6" fill="none" stroke="#4a5568" stroke-width="2"/><circle cx="12" cy="16" r="2" fill="#4a5568"/><circle cx="20" cy="16" r="2" fill="#4a5568"/></svg></div><div class="sign-card-content"><h4>Проверка каждые 5 минут</h4><p>Автоматически открываете соцсети без причины</p></div></div>
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M10 8 L10 24 M22 8 L22 24" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="5" fill="none" stroke="#4a5568" stroke-width="2"/><path d="M16 11 L16 8 M16 24 L16 21" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/></svg></div><div class="sign-card-content"><h4>Телефон за столом</h4><p>Не можете поесть или пообщаться без гаджета в руках</p></div></div>
+                <div class="sign-card"><div class="sign-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10" fill="#fed7d7" stroke="#e53e3e" stroke-width="1.5"/><path d="M16 12 L16 18 L20 20" stroke="#e53e3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6 L20 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg></div><div class="sign-card-content"><h4>Потеря времени</h4><p>Часы пролетают незаметно за экраном</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why" class="fade-in" style="padding-bottom: 150px;">
+        <h2 class="section-title">Почему с этим нужно бороться?</h2>
+        <p class="section-subtitle">Чрезмерное использование технологий вредит всем сферам жизни</p>
+        <div class="why-grid">
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 12 C18 12 14 16 14 22 C14 28 18 32 24 36 C30 32 34 28 34 22 C34 16 30 12 24 12Z" fill="#ed64a6" stroke="#b83280" stroke-width="2"/><path d="M24 12 L24 36" stroke="#b83280" stroke-width="1.5"/><path d="M18 18 Q24 16 30 18" stroke="#b83280" stroke-width="1.5" fill="none"/><path d="M16 24 Q24 22 32 24" stroke="#b83280" stroke-width="1.5" fill="none"/><path d="M18 30 Q24 28 30 30" stroke="#b83280" stroke-width="1.5" fill="none"/></svg></div><h3>Страдает мозг</h3><p>Снижается концентрация, ухудшается память, растёт тревожность.</p></div>
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" fill="#fbd38d" stroke="#d69e2e" stroke-width="2"/><path d="M18 22 Q24 20 30 22" stroke="#2d3748" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="20" cy="26" r="2" fill="#2d3748"/><circle cx="28" cy="26" r="2" fill="#2d3748"/><path d="M20 30 Q24 33 28 30" stroke="#2d3748" stroke-width="2" stroke-linecap="round" fill="none"/></svg></div><h3>Нарушается сон</h3><p>Синий свет экранов подавляет выработку мелатонина.</p></div>
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 36 C24 36 12 28 12 20 C12 14 16 12 20 12 C22 12 23 13 24 14 C25 13 26 12 28 12 C32 12 36 14 36 20 C36 28 24 36 24 36Z" fill="#fc8181" stroke="#c53030" stroke-width="2"/><path d="M24 20 L20 26 L24 24 L28 26 Z" fill="white" stroke="#c53030" stroke-width="1.5"/></svg></div><h3>Рушатся отношения</h3><p>Феномен "фаббинга" — когда человек рядом, но его внимание в телефоне.</p></div>
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M20 12 L28 12 L26 24 L28 36 L20 36 L22 24 Z" fill="#fbd38d" stroke="#d69e2e" stroke-width="2" stroke-linejoin="round"/><path d="M18 12 L30 12" stroke="#d69e2e" stroke-width="2" stroke-linecap="round"/><path d="M18 36 L30 36" stroke="#d69e2e" stroke-width="2" stroke-linecap="round"/><path d="M22 24 L26 24" stroke="#d69e2e" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Уходит время</h3><p>В среднем 3-4 часа в день на соцсети. За год — более 1000 часов!</p></div>
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="12" fill="none" stroke="#4a5568" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="#4a5568"/><circle cx="24" cy="24" r="2" fill="white"/><path d="M12 24 L8 24 M36 24 L40 24" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/><path d="M24 12 L24 8 M24 36 L24 40" stroke="#4a5568" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Падает здоровье</h3><p>Ухудшается зрение, появляются боли в шее и спине.</p></div>
+            <div class="why-card"><div class="why-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="14" fill="#fc8181" stroke="#c53030" stroke-width="2"/><circle cx="24" cy="24" r="10" fill="white" stroke="#c53030" stroke-width="1.5"/><circle cx="24" cy="24" r="6" fill="#fc8181" stroke="#c53030" stroke-width="1.5"/><circle cx="24" cy="24" r="2" fill="white"/><path d="M30 14 L34 10" stroke="#4299e1" stroke-width="2" stroke-linecap="round"/><path d="M34 10 L32 12 M34 10 L32 8" stroke="#4299e1" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Упускаются возможности</h3><p>Вместо реальных хобби и встреч — бесконечная лента чужой жизни.</p></div>
+        </div>
+    </section>
+
+    <section id="test" class="fade-in">
+        <div class="test-section">
+            <h2 class="section-title">Тест на цифровую зависимость</h2>
+            <p class="section-subtitle">Узнайте уровень своей зависимости за 2 минуты</p>
+            <div class="test-container">
+                <div class="test-progress"><div class="test-progress-bar" id="testProgressBar"></div></div>
+                <div id="testContent">
+                    <div class="test-question-counter" id="testCounter">Вопрос 1 из 10</div>
+                    <div class="test-question"><h3 id="testQuestionText"></h3><div class="test-options" id="testOptions"></div></div>
+                </div>
+                <div class="test-result" id="testResult">
+                    <div class="result-emoji" id="resultEmoji"></div>
+                    <div class="result-score" id="resultScore"></div>
+                    <h3 class="result-title" id="resultTitle"></h3>
+                    <p class="result-description" id="resultDescription"></p>
+                    <div class="result-recommendations"><h4>🌿 Рекомендации для вас:</h4><ul id="resultRecommendations"></ul></div>
+                    <button class="test-restart-btn" onclick="restartTest()">Пройти тест снова</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="fade-in">
+        <div class="benefits-section">
+            <h2 class="section-title">Что даст цифровой детокс?</h2>
+            <p class="section-subtitle">Преимущества жизни без постоянной связи с экраном</p>
+            <div class="benefits-list">
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#FFE066" stroke="#F4A261" stroke-width="2"/><path d="M24 14L26 20L32 20L27 24L29 30L24 26L19 30L21 24L16 20L22 20L24 14Z" fill="#FFF" stroke="#F4A261" stroke-width="1.5"/></svg></div><span>Ясный ум и концентрация</span></div>
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#B8D4E3" stroke="#7FB3D3" stroke-width="2"/><path d="M20 28C20 28 22 30 24 30C26 30 28 28 28 28" stroke="#5A7D70" stroke-width="2" stroke-linecap="round"/></svg></div><span>Крепкий и здоровый сон</span></div>
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#FFB3BA" stroke="#E8878E" stroke-width="2"/><path d="M24 32C24 32 16 26 16 20C16 17 18 15 21 15C22.5 15 23.5 16 24 17C24.5 16 25.5 15 27 15C30 15 32 17 32 20C32 26 24 32 24 32Z" fill="#E63946" stroke="#C1121F" stroke-width="1.5"/></svg></div><span>Более глубокие отношения</span></div>
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#FFD6A5" stroke="#F4A261" stroke-width="2"/><circle cx="24" cy="24" r="12" fill="none" stroke="#5A7D70" stroke-width="2"/><path d="M24 16V24L28 28" stroke="#5A7D70" stroke-width="2" stroke-linecap="round"/></svg></div><span>Свободное время для хобби</span></div>
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#C8E6C9" stroke="#81C784" stroke-width="2"/><circle cx="24" cy="24" r="12" fill="#A5D6A7" stroke="#66BB6A" stroke-width="2"/><circle cx="24" cy="24" r="6" fill="#FFF" stroke="#66BB6A" stroke-width="1.5"/></svg></div><span>Снижение тревожности</span></div>
+                <div class="benefit-item"><div class="benefit-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#FFE082" stroke="#FFB300" stroke-width="2"/><path d="M26 14L18 26H24L22 34L30 22H24L26 14Z" fill="#FFF" stroke="#F57C00" stroke-width="1.5"/></svg></div><span>Больше энергии</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section fade-in">
+        <h2>Готовы начать свой путь?</h2>
+        <p>Наш помощник предложит советы, практики, таймер и дневник</p>
+        <button class="cta-btn" onclick="openChatFullscreen()">💬 Открыть помощника</button>
+    </section>
+
+    <footer><p>© 2026 Digital Detox. Верни себе настоящую жизнь 🌿</p></footer>
+
+    <!-- ЧАТ-БОТ -->
+    <div class="chat-overlay" id="chatOverlay" onclick="closeChatFullscreen()"></div>
+    <button class="chat-fab" id="chatFab" onclick="openChatFullscreen()">💬</button>
+
+    <div class="chat-window-fullscreen" id="chatWindowFull">
+        <div class="chat-fs-header">
+            <div class="chat-fs-header-left">
+                <div class="chat-fs-avatar">🌿</div>
+                <div class="chat-fs-header-text">
+                    <h3>Помощник по детоксу</h3>
+                    <p>Ваш персональный гид к осознанной жизни</p>
+                </div>
+            </div>
+            <button class="chat-fs-close-btn" onclick="closeChatFullscreen()">✕</button>
+        </div>
+        <div class="chat-tabs">
+            <button class="chat-tab active" data-tab="chat" onclick="switchTab('chat')"><span class="tab-emoji">💬</span> Чат</button>
+            <button class="chat-tab" data-tab="tips" onclick="switchTab('tips')"><span class="tab-emoji">💡</span> Советы</button>
+            <button class="chat-tab" data-tab="practice" onclick="switchTab('practice')"><span class="tab-emoji">🧘</span> Практики</button>
+            <button class="chat-tab" data-tab="breathing" onclick="switchTab('breathing')"><span class="tab-emoji">🌬️</span> Дыхание</button>
+            <button class="chat-tab" data-tab="timer" onclick="switchTab('timer')"><span class="tab-emoji">⏱️</span> Таймер</button>
+            <button class="chat-tab" data-tab="diary" onclick="switchTab('diary')"><span class="tab-emoji">📝</span> Дневник</button>
+            <button class="chat-tab" data-tab="inspiration" onclick="switchTab('inspiration')"><span class="tab-emoji">✨</span> Вдохновение</button>
+        </div>
+
+        <div class="chat-tab-content active" id="tab-chat" style="padding:0; display:flex; flex-direction:column; overflow:hidden;">
+            <div class="chat-messages-area" id="chatMessagesArea"></div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Напишите сообщение..." onkeypress="if(event.key==='Enter')sendUserMessage()">
+                <button class="chat-send-btn" onclick="sendUserMessage()">➤</button>
+            </div>
+        </div>
+
+        <div class="chat-tab-content" id="tab-tips">
+            <h3 style="font-size:22px; color:#3d4a47; margin-bottom:25px; font-weight:500;">💡 Полезные советы</h3>
+            <div class="card-grid">
+                <div class="bot-card"><div class="bot-card-icon">🔕</div><h4>Отключите уведомления</h4><p>Оставьте только звонки и важные сообщения.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">📵</div><h4>Безэкранные зоны</h4><p>Спальня, кухня и ванная — без телефонов.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">⏰</div><h4>Правило 20-20-20</h4><p>Каждые 20 минут смотрите 20 секунд вдаль.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">🌅</div><h4>Первый час утра</h4><p>Не берите телефон первый час после пробуждения.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">🌙</div><h4>Цифровой закат</h4><p>За 1-2 часа до сна уберите все экраны.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">📋</div><h4>Список дел на бумаге</h4><p>Записывайте задачи в бумажный блокнот.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">🎨</div><h4>Замена привычки</h4><p>Тянетесь к телефону — выпейте воды или посмотрите в окно.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">👥</div><h4>Правило общения</h4><p>Телефон лежит экраном вниз в другой комнате.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">📊</div><h4>Отслеживайте время</h4><p>Раз в неделю проверяйте статистику экранного времени.</p></div>
+            </div>
+        </div>
+
+        <div class="chat-tab-content" id="tab-practice">
+            <h3 style="font-size:22px; color:#3d4a47; margin-bottom:25px; font-weight:500;">🧘 Практические упражнения</h3>
+            <div class="card-grid">
+                <div class="bot-card"><div class="bot-card-icon">🌬️</div><h4>Дыхание 4-7-8</h4><p>Вдох 4 сек → задержка 7 → выдох 8. 4 цикла.</p><button class="bot-card-action" onclick="switchTab('breathing')">Начать</button></div>
+                <div class="bot-card"><div class="bot-card-icon">🧠</div><h4>Медитация</h4><p>Фокус на дыхании 10 минут.</p><button class="bot-card-action" onclick="switchTab('timer'); setTimerPreset(10)">Таймер</button></div>
+                <div class="bot-card"><div class="bot-card-icon">🚶</div><h4>Осознанная прогулка</h4><p>Идите медленно, замечая ощущения. Телефон дома.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">✍️</div><h4>Утренние страницы</h4><p>Пишите 3 страницы от руки всё, что в голове.</p><button class="bot-card-action" onclick="switchTab('diary')">Дневник</button></div>
+                <div class="bot-card"><div class="bot-card-icon">🙏</div><h4>Благодарность</h4><p>Вечером запишите 3 вещи, за которые благодарны.</p><button class="bot-card-action" onclick="switchTab('diary')">Записать</button></div>
+                <div class="bot-card"><div class="bot-card-icon">🖐️</div><h4>Техника 5-4-3-2-1</h4><p>5 вещей видите, 4 слышите, 3 ощущаете, 2 запаха, 1 вкус.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">📖</div><h4>Чтение бумаги</h4><p>Замените 30 минут скроллинга на чтение книги.</p></div>
+                <div class="bot-card"><div class="bot-card-icon">🌳</div><h4>Контакт с природой</h4><p>Обнимите дерево. Посидите на траве 10 минут.</p></div>
+            </div>
+        </div>
+
+        <!-- НОВАЯ ВКЛАДКА: ДЫХАТЕЛЬНОЕ УПРАЖНЕНИЕ -->
+        <div class="chat-tab-content" id="tab-breathing">
+            <div class="breathing-container">
+                <h3 class="breathing-title">Дыхательное упражнение 4-7-8</h3>
+                <p class="breathing-subtitle">Снимает тревогу и помогает расслабиться за 2 минуты</p>
+                
+                <div class="breathing-circle-wrapper">
+                    <div class="breathing-circle" id="breathingCircle">
+                        <div class="breathing-phase" id="breathingPhase">Готов?</div>
+                        <div class="breathing-timer" id="breathingTimer">0</div>
+                    </div>
+                </div>
+
+                <div class="breathing-controls">
+                    <button class="breathing-btn breathing-btn-primary" id="breathingStartBtn" onclick="toggleBreathing()">▶ Начать</button>
+                    <button class="breathing-btn breathing-btn-secondary" onclick="resetBreathing()">↺ Сброс</button>
+                </div>
+
+                <div class="breathing-info">
+                    <div>Циклов завершено:</div>
+                    <div class="breathing-cycles" id="breathingCycles">0 из 4</div>
+                </div>
+
+                <div class="breathing-instructions">
+                    <h4>📋 Как выполнять:</h4>
+                    <ul>
+                        <li>Сядьте удобно, спина прямая</li>
+                        <li>Вдох через нос — 4 секунды</li>
+                        <li>Задержка дыхания — 7 секунд</li>
+                        <li>Выдох через рот — 8 секунд</li>
+                        <li>Повторите 4 цикла</li>
+                        <li>Следуйте за кругом и цифрами</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-tab-content" id="tab-timer">
+            <h3 style="font-size:22px; color:#3d4a47; margin-bottom:25px; font-weight:500;">⏱️ Таймер фокуса</h3>
+            <div class="timer-display">
+                <div class="timer-circle"><div class="timer-circle-inner"><div class="timer-value" id="timerValue">25:00</div><div class="timer-label" id="timerLabel">Фокус времени</div></div></div>
+                <div class="timer-buttons">
+                    <button class="timer-btn timer-btn-primary" id="timerStartBtn" onclick="toggleTimer()">▶ Старт</button>
+                    <button class="timer-btn timer-btn-secondary" onclick="resetTimer()">↺ Сброс</button>
+                </div>
+                <div class="timer-presets">
+                    <button class="preset-btn" onclick="setTimerPreset(5)">5 мин</button>
+                    <button class="preset-btn" onclick="setTimerPreset(10)">10 мин</button>
+                    <button class="preset-btn" onclick="setTimerPreset(15)">15 мин</button>
+                    <button class="preset-btn active" onclick="setTimerPreset(25)">25 мин</button>
+                    <button class="preset-btn" onclick="setTimerPreset(45)">45 мин</button>
+                    <button class="preset-btn" onclick="setTimerPreset(60)">60 мин</button>
+                </div>
+                <p style="margin-top:25px; color:#8a9a95; font-size:13px; max-width:400px; margin-left:auto; margin-right:auto;">Положите телефон в другую комнату. Когда таймер закончится — вы заслужили перерыв! 🎉</p>
+            </div>
+        </div>
+
+        <div class="chat-tab-content" id="tab-diary">
+            <h3 style="font-size:22px; color:#3d4a47; margin-bottom:25px; font-weight:500;">📝 Дневник настроения</h3>
+            <div class="diary-input-area">
+                <textarea class="diary-textarea" id="diaryTextarea" placeholder="Как прошёл ваш день? Что чувствовали без телефона?"></textarea>
+                <div class="diary-actions">
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="😊" onclick="selectMood(this)">😊</button>
+                        <button class="mood-btn" data-mood="😌" onclick="selectMood(this)">😌</button>
+                        <button class="mood-btn" data-mood="😐" onclick="selectMood(this)">😐</button>
+                        <button class="mood-btn" data-mood="😟" onclick="selectMood(this)">😟</button>
+                        <button class="mood-btn" data-mood="😢" onclick="selectMood(this)">😢</button>
+                        <button class="mood-btn" data-mood="🤯" onclick="selectMood(this)">🤯</button>
+                    </div>
+                    <button class="diary-save-btn" onclick="saveDiaryEntry()">💾 Сохранить</button>
+                </div>
+            </div>
+            <div class="diary-entries" id="diaryEntries"><p style="color:#8a9a95; text-align:center; padding:30px;">Пока нет записей. Начните вести дневник! 🌱</p></div>
+        </div>
+
+        <div class="chat-tab-content" id="tab-inspiration">
+            <h3 style="font-size:22px; color:#3d4a47; margin-bottom:25px; font-weight:500;">✨ Вдохновение</h3>
+            <div class="quote-card">
+                <div class="quote-text" id="quoteText">«Тот, кто хочет жить долго, должен научиться искусству быть недоступным.»</div>
+                <div class="quote-author" id="quoteAuthor">— Кал Ньюпорт, «Цифровой минимализм»</div>
+            </div>
+            <button class="new-quote-btn" onclick="showNewQuote()">🔄 Новая цитата</button>
+            <div style="margin-top:30px;">
+                <h4 style="font-size:18px; color:#3d4a47; margin-bottom:20px;">📚 Рекомендуемые книги</h4>
+                <div class="card-grid">
+                    <a href="https://www.labirint.ru/books/633395/" target="_blank" class="book-card">
+                        <div class="book-icon">📘</div>
+                        <h4>Цифровой минимализм</h4>
+                        <p>Кал Ньюпорт — как использовать технологии осознанно и не терять контроль над жизнью.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                    <a href="https://www.labirint.ru/books/701684/" target="_blank" class="book-card">
+                        <div class="book-icon">📗</div>
+                        <h4>Бегство от экрана</h4>
+                        <p>Нир Эяль — почему мы зависим от продуктов и как разорвать цикл привычек.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                    <a href="https://www.labirint.ru/books/535441/" target="_blank" class="book-card">
+                        <div class="book-icon">📕</div>
+                        <h4>Сила настоящего момента</h4>
+                        <p>Экхарт Толле — духовный путь к освобождению от мыслительного шума.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                    <a href="https://www.labirint.ru/books/633396/" target="_blank" class="book-card">
+                        <div class="book-icon">📙</div>
+                        <h4>Глубокая работа</h4>
+                        <p>Кал Ньюпорт — правила фокуса в мире отвлечений. Как делать важную работу без помех.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                    <a href="https://www.labirint.ru/books/725847/" target="_blank" class="book-card">
+                        <div class="book-icon">📓</div>
+                        <h4>Атомные привычки</h4>
+                        <p>Джеймс Клир — как маленькие изменения приводят к большим результатам.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                    <a href="https://www.labirint.ru/books/695058/" target="_blank" class="book-card">
+                        <div class="book-icon">📔</div>
+                        <h4>Осознанность</h4>
+                        <p>Марк Уильямс и Дэнни Пенман — как найти покой в безумном мире.</p>
+                        <span class="book-link">Купить на Лабиринте →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) smoothScrollTo(t, 1400); }));
+        function smoothScrollTo(target, duration) {
+            const start = window.pageYOffset, end = target.getBoundingClientRect().top + start - 80, t0 = performance.now();
+            function ease(t) { return t < 0.5 ? 8*t*t*t*t : 1 - 8*(--t)*t*t*t; }
+            function anim(now) { const p = Math.min((now-t0)/duration, 1); window.scrollTo(0, start + (end-start)*ease(p)); if (p < 1) requestAnimationFrame(anim); }
+            requestAnimationFrame(anim);
+        }
+        const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.15 });
+        document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+        // TEST
+        const testQuestions = [
+            { question:"Как часто вы проверяете телефон?", options:[{text:"Редко",score:0},{text:"Несколько раз в час",score:1},{text:"Постоянно",score:2}]},
+            { question:"Тревога без телефона?", options:[{text:"Нет",score:0},{text:"Иногда",score:1},{text:"Да, паника",score:2}]},
+            { question:"Время в соцсетях?", options:[{text:"< 30 мин",score:0},{text:"1-2 часа",score:1},{text:"> 3 часов",score:2}]},
+            { question:"Телефон перед сном?", options:[{text:"Нет",score:0},{text:"10-15 мин",score:1},{text:"До засыпания",score:2}]},
+            { question:"Телефон в туалете?", options:[{text:"Никогда",score:0},{text:"Иногда",score:1},{text:"Всегда",score:2}]},
+            { question:"Уведомления при разговоре?", options:[{text:"Нет",score:0},{text:"Если важно",score:1},{text:"Постоянно",score:2}]},
+            { question:"Фантомные вибрации?", options:[{text:"Никогда",score:0},{text:"Редко",score:1},{text:"Часто",score:2}]},
+            { question:"Час без телефона?", options:[{text:"Легко",score:0},{text:"Некомфортно",score:1},{text:"Невозможно",score:2}]},
+            { question:"Сравнение с другими?", options:[{text:"Нет",score:0},{text:"Иногда",score:1},{text:"Часто",score:2}]},
+            { question:"Телефон утром первым?", options:[{text:"Нет",score:0},{text:"Иногда",score:1},{text:"Всегда",score:2}]}
+        ];
+        let curQ=0, totScore=0;
+        function initTest(){curQ=0;totScore=0;document.getElementById('testContent').style.display='block';document.getElementById('testResult').classList.remove('visible');showQ();}
+        function showQ(){const q=testQuestions[curQ];document.getElementById('testCounter').textContent=`Вопрос ${curQ+1} из ${testQuestions.length}`;document.getElementById('testQuestionText').textContent=q.question;document.getElementById('testProgressBar').style.width=`${(curQ/testQuestions.length)*100}%`;const od=document.getElementById('testOptions');od.innerHTML='';q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='test-option';b.textContent=o.text;b.onclick=()=>selOpt(i,o.score);od.appendChild(b);});}
+        function selOpt(i,s){document.querySelectorAll('.test-option').forEach((o,j)=>o.classList.toggle('selected',j===i));setTimeout(()=>{totScore+=s;curQ++;curQ<testQuestions.length?showQ():showRes();},400);}
+        function showRes(){
+            document.getElementById('testContent').style.display='none';
+            document.getElementById('testProgressBar').style.width='100%';
+            const mx=testQuestions.length*2;let esv,ti,de,re;
+            if(totScore<=5){esv=`<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" fill="#C8E6C9" stroke="#81C784" stroke-width="3"/><path d="M50 75C50 75 50 55 50 45C50 35 40 30 40 30C40 30 45 40 50 45C55 40 60 30 60 30C60 30 50 35 50 45C50 55 50 75 50 75Z" fill="#4CAF50" stroke="#388E3C" stroke-width="2"/><path d="M50 75L50 85" stroke="#388E3C" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="40" r="8" fill="#81C784"/><circle cx="65" cy="40" r="8" fill="#81C784"/><circle cx="50" cy="28" r="8" fill="#A5D6A7"/></svg>`;ti='Низкая зависимость';de='Отлично! Вы сохраняете здоровые отношения с технологиями.';re=['Поддерживайте привычки','Поделитесь опытом','Цифровые выходные'];}
+            else if(totScore<=12){esv=`<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" fill="#FFE0B2" stroke="#FFB74D" stroke-width="3"/><path d="M50 25L75 70L25 70Z" fill="#FFB74D" stroke="#F57C00" stroke-width="2" stroke-linejoin="round"/><path d="M50 40L50 55" stroke="#3d4a47" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="63" r="3" fill="#3d4a47"/></svg>`;ti='Умеренная зависимость';de='Есть признаки, но ситуация поправима.';re=['Установите лимиты','Отключите уведомления','Создайте безэкранные зоны','Замените скроллинг прогулкой'];}
+            else{esv=`<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="45" fill="#FFCDD2" stroke="#E57373" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#E53935" stroke-width="3"/><path d="M50 30L50 55" stroke="#E53935" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="68" r="4" fill="#E53935"/></svg>`;ti='Высокая зависимость';de='Зависимость серьёзно влияет на жизнь. Начните детокс скорее.';re=['1 час без телефона в день','Удалите соцсети на неделю','Контролируйте время','Найдите хобби без экрана','Обратитесь к специалисту'];}
+            document.getElementById('resultEmoji').innerHTML=esv;
+            document.getElementById('resultScore').textContent=`${totScore}/${mx}`;
+            document.getElementById('resultTitle').textContent=ti;
+            document.getElementById('resultDescription').textContent=de;
+            const rl=document.getElementById('resultRecommendations');rl.innerHTML='';re.forEach(r=>{const li=document.createElement('li');li.textContent=r;rl.appendChild(li);});
+            document.getElementById('testResult').classList.add('visible');
+        }
+        function restartTest(){initTest();}
+        initTest();
+
+        // CHAT FULLSCREEN
+        let chatInitDone = false;
+        function openChatFullscreen(){
+            document.getElementById('chatOverlay').classList.add('active');
+            document.getElementById('chatWindowFull').classList.add('active');
+            document.getElementById('chatFab').classList.add('hidden');
+            document.body.style.overflow = 'hidden';
+            if (!chatInitDone){ initBotChat(); chatInitDone = true; }
+        }
+        function closeChatFullscreen(){
+            document.getElementById('chatOverlay').classList.remove('active');
+            document.getElementById('chatWindowFull').classList.remove('active');
+            document.getElementById('chatFab').classList.remove('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchTab(tabId){
+            document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.chat-tab-content').forEach(c => {
+                c.classList.remove('active');
+                c.style.display = 'none';
+            });
+            
+            const targetTab = document.querySelector(`.chat-tab[data-tab="${tabId}"]`);
+            const targetContent = document.getElementById(`tab-${tabId}`);
+            
+            if (targetTab) targetTab.classList.add('active');
+            if (targetContent) {
+                targetContent.style.display = 'block';
+                void targetContent.offsetWidth;
+                targetContent.classList.add('active');
+                targetContent.scrollTop = 0;
+            }
+            
+            if (tabId === 'diary') renderDiaryEntries();
+        }
+
+        const botResponses = {
+            greetings:["Привет! 👋 Я ваш помощник по цифровому детоксу.","Рад видеть вас! Чем могу помочь?"],
+            help:["Я могу предложить советы 💡, практики 🧘, дыхательное упражнение 🌬️, таймер ⏱️, дневник 📝 и вдохновение ✨. Выберите вкладку сверху!"],
+            default:["Интересный вопрос! Посмотрите соответствующую вкладку выше.","Каждый маленький шаг к осознанности важен. 🌿","Попробуйте технику дыхания 4-7-8 — она снимает тревогу за минуту!","Совет: положите телефон в другую комнату на час."],
+            anxiety:["Тревога без телефона — нормальная реакция. Попробуйте технику 5-4-3-2-1: 5 вещей видите, 4 слышите, 3 ощущаете, 2 запаха, 1 вкус. 🧘"],
+            sleep:["Для сна: уберите экраны за 2 часа. Тёплый душ, книга или растяжка. Синий свет подавляет мелатонин. 😴"],
+            focus:["Для фокуса: Pomodoro — 25 минут работы → 5 минут отдыха. Откройте вкладку Таймер ⏱️!"],
+            motivation:["Вы делаете это не против технологий, а ЗА свою жизнь. Каждый час без экрана — час настоящей жизни! 💪🌿"]
+        };
+        function getBotResponse(msg){ const l = msg.toLowerCase(); if (/привет|hi|hello|здравствуй/.test(l)) return random(botResponses.greetings); if (/помощь|help|функции/.test(l)) return random(botResponses.help); if (/тревог|panic|страх/.test(l)) return random(botResponses.anxiety); if (/сон|sleep|бессонниц/.test(l)) return random(botResponses.sleep); if (/фокус|концентр|pomodoro/.test(l)) return random(botResponses.focus); if (/мотивац|силы|лень/.test(l)) return random(botResponses.motivation); return random(botResponses.default); }
+        function random(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+        function addBotMsg(text, delay = 0){
+            const a = document.getElementById('chatMessagesArea');
+            const d = document.createElement('div');
+            d.className='message bot';
+            d.style.animationDelay = `${delay}ms`;
+            d.innerHTML=`<div class="message-content">${text}</div>`;
+            a.appendChild(d);
+            setTimeout(() => a.scrollTo({ top: a.scrollHeight, behavior: 'smooth' }), 100);
+        }
+        function addUserMsg(text){
+            const a = document.getElementById('chatMessagesArea');
+            const d = document.createElement('div');
+            d.className='message user';
+            d.innerHTML=`<div class="message-content">${text}</div>`;
+            a.appendChild(d);
+            setTimeout(() => a.scrollTo({ top: a.scrollHeight, behavior: 'smooth' }), 100);
+        }
+
+        function sendUserMessage(){
+            const input = document.getElementById('chatInput'), text = input.value.trim();
+            if (!text) return;
+            addUserMsg(text);
+            input.value='';
+            const a = document.getElementById('chatMessagesArea');
+            const t = document.createElement('div');
+            t.className='message bot';
+            t.id='botTyping';
+            t.innerHTML='<div class="typing-indicator"><span></span><span></span><span></span></div>';
+            a.appendChild(t);
+            setTimeout(() => a.scrollTo({ top: a.scrollHeight, behavior: 'smooth' }), 100);
+            setTimeout(()=>{
+                t.remove();
+                addBotMsg(getBotResponse(text));
+            }, 800+Math.random()*700);
+        }
+
+        function initBotChat(){
+            setTimeout(()=>{
+                addBotMsg('Привет! 👋 Я помогу вам снизить цифровую зависимость и вернуть баланс в жизнь.', 0);
+                setTimeout(()=>addBotMsg('Выберите вкладку сверху или напишите мне вопрос. Я здесь, чтобы поддержать вас! 🌿', 200), 1200);
+            }, 500);
+        }
+
+        // ДЫХАТЕЛЬНОЕ УПРАЖНЕНИЕ
+        let breathingInterval = null;
+        let breathingPhase = 0;
+        let breathingCycle = 0;
+        let breathingRunning = false;
+        const breathingPhases = [
+            { name: 'Вдох', duration: 4, class: 'inhale' },
+            { name: 'Задержка', duration: 7, class: 'hold' },
+            { name: 'Выдох', duration: 8, class: 'exhale' }
+        ];
+
+        function toggleBreathing() {
+            if (breathingRunning) {
+                clearInterval(breathingInterval);
+                breathingRunning = false;
+                document.getElementById('breathingStartBtn').textContent = '▶ Продолжить';
+            } else {
+                breathingRunning = true;
+                document.getElementById('breathingStartBtn').textContent = '⏸ Пауза';
+                runBreathingPhase();
+            }
+        }
+
+        function runBreathingPhase() {
+            const phase = breathingPhases[breathingPhase];
+            const circle = document.getElementById('breathingCircle');
+            const phaseText = document.getElementById('breathingPhase');
+            const timerText = document.getElementById('breathingTimer');
+            
+            circle.className = 'breathing-circle ' + phase.class;
+            phaseText.textContent = phase.name;
+            
+            let timeLeft = phase.duration;
+            timerText.textContent = timeLeft;
+            
+            breathingInterval = setInterval(() => {
+                timeLeft--;
+                timerText.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(breathingInterval);
+                    breathingPhase = (breathingPhase + 1) % 3;
+                    
+                    if (breathingPhase === 0) {
+                        breathingCycle++;
+                        document.getElementById('breathingCycles').textContent = `${breathingCycle} из 4`;
+                        
+                        if (breathingCycle >= 4) {
+                            finishBreathing();
+                            return;
+                        }
+                    }
+                    
+                    runBreathingPhase();
+                }
+            }, 1000);
+        }
+
+        function resetBreathing() {
+            clearInterval(breathingInterval);
+            breathingRunning = false;
+            breathingPhase = 0;
+            breathingCycle = 0;
+            
+            const circle = document.getElementById('breathingCircle');
+            circle.className = 'breathing-circle';
+            document.getElementById('breathingPhase').textContent = 'Готов?';
+            document.getElementById('breathingTimer').textContent = '0';
+            document.getElementById('breathingCycles').textContent = '0 из 4';
+            document.getElementById('breathingStartBtn').textContent = '▶ Начать';
+        }
+
+        function finishBreathing() {
+            clearInterval(breathingInterval);
+            breathingRunning = false;
+            breathingPhase = 0;
+            breathingCycle = 0;
+            
+            const circle = document.getElementById('breathingCircle');
+            circle.className = 'breathing-circle';
+            document.getElementById('breathingPhase').textContent = '✅ Готово!';
+            document.getElementById('breathingTimer').textContent = '🎉';
+            document.getElementById('breathingStartBtn').textContent = '▶ Начать снова';
+            
+            setTimeout(() => {
+                addBotMsg('🎉 Отлично! Вы завершили дыхательное упражнение. Как себя чувствуете?');
+            }, 500);
+        }
+
+        // TIMER
+        let timerInterval=null, timerSeconds=25*60, timerRunning=false, timerSecondsInitial=25*60;
+        function updateTimerDisplay(){ const m=Math.floor(timerSeconds/60), s=timerSeconds%60; document.getElementById('timerValue').textContent=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`; }
+        function toggleTimer(){
+            if (timerRunning){
+                clearInterval(timerInterval); timerRunning=false;
+                document.getElementById('timerStartBtn').textContent='▶ Старт';
+            } else {
+                timerRunning=true;
+                document.getElementById('timerStartBtn').textContent='⏸ Пауза';
+                timerInterval=setInterval(()=>{
+                    timerSeconds--; updateTimerDisplay();
+                    if (timerSeconds<=0){
+                        clearInterval(timerInterval); timerRunning=false;
+                        document.getElementById('timerStartBtn').textContent='▶ Старт';
+                        document.getElementById('timerLabel').textContent='Готово! 🎉';
+                        addBotMsg('⏱️ Таймер завершён! Сделайте перерыв! 🌿');
+                    }
+                }, 1000);
+            }
+        }
+        function resetTimer(){ clearInterval(timerInterval); timerRunning=false; timerSeconds=25*60; timerSecondsInitial=25*60; updateTimerDisplay(); document.getElementById('timerStartBtn').textContent='▶ Старт'; document.getElementById('timerLabel').textContent='Фокус времени'; }
+        function setTimerPreset(min){
+            clearInterval(timerInterval); timerRunning=false;
+            timerSeconds=min*60; timerSecondsInitial=min*60;
+            updateTimerDisplay();
+            document.getElementById('timerStartBtn').textContent='▶ Старт';
+            document.getElementById('timerLabel').textContent=`${min} мин фокуса`;
+            document.querySelectorAll('.preset-btn').forEach(b=>b.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
+        }
+
+        // DIARY
+        let selectedMood='';
+        function selectMood(btn){ document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected')); btn.classList.add('selected'); selectedMood=btn.dataset.mood; }
+        function saveDiaryEntry(){
+            const text=document.getElementById('diaryTextarea').value.trim();
+            if (!text){ alert('Напишите что-нибудь!'); return; }
+            if (!selectedMood){ alert('Выберите настроение!'); return; }
+            const entry={date:new Date().toLocaleString('ru-RU'),mood:selectedMood,text};
+            let entries=JSON.parse(localStorage.getItem('detox_diary')||'[]');
+            entries.unshift(entry);
+            localStorage.setItem('detox_diary',JSON.stringify(entries));
+            document.getElementById('diaryTextarea').value='';
+            selectedMood='';
+            document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('selected'));
+            renderDiaryEntries();
+            addBotMsg('📝 Запись сохранена!');
+        }
+        function renderDiaryEntries(){
+            const c=document.getElementById('diaryEntries'), e=JSON.parse(localStorage.getItem('detox_diary')||'[]');
+            if (e.length===0){ c.innerHTML='<p style="color:#8a9a95;text-align:center;padding:30px;">Пока нет записей. Начните вести дневник! 🌱</p>'; return; }
+            c.innerHTML=e.map((en,i)=>`<div class="diary-entry"><div class="diary-entry-header"><span class="diary-entry-date">${en.date}</span><div style="display:flex;align-items:center;gap:10px;"><span class="diary-entry-mood">${en.mood}</span><button class="diary-delete-btn" onclick="deleteDiaryEntry(${i})">🗑️</button></div></div><div class="diary-entry-text">${en.text}</div></div>`).join('');
+        }
+        function deleteDiaryEntry(idx){ let e=JSON.parse(localStorage.getItem('detox_diary')||'[]'); e.splice(idx,1); localStorage.setItem('detox_diary',JSON.stringify(e)); renderDiaryEntries(); }
+
+        // QUOTES (БОЛЬШЕ ЦИТАТ)
+        const quotes=[
+            {text:"«Тот, кто хочет жить долго, должен научиться искусству быть недоступным.»",author:"— Кал Ньюпорт, «Цифровой минимализм»"},
+            {text:"«Внимание — самая ценная валюта нашего времени.»",author:"— Герберт Саймон"},
+            {text:"«Мы теряем способность быть наедине с собой.»",author:"— Шерри Тёркл"},
+            {text:"«Тишина — это язык Бога.»",author:"— Руми"},
+            {text:"«Простота — высшая форма изысканности.»",author:"— Леонардо да Винчи"},
+            {text:"«Будь тем изменением, которое хочешь видеть в мире.»",author:"— Махатма Ганди"},
+            {text:"«Свобода — это не отсутствие обязательств, а возможность выбирать свои.»",author:"— Питер Друкер"},
+            {text:"«Самое большое открытие моего поколения — то, что человек может изменить свою жизнь, изменив своё мышление.»",author:"— Уильям Джеймс"},
+            {text:"«Не позволяй никогда тому, что ты можешь сделать завтра, украсть у тебя сегодняшний день.»",author:"— Джон Вудден"},
+            {text:"«Счастье — это когда то, что ты думаешь, говоришь и делаешь — гармоничны.»",author:"— Махатма Ганди"},
+            {text:"«Жизнь — это то, что происходит, пока ты занят составлением планов.»",author:"— Джон Леннон"},
+            {text:"«Лучшее время посадить дерево было 20 лет назад. Второе лучшее время — сегодня.»",author:"— Китайская пословица"},
+            {text:"«Единственный способ делать великую работу — любить то, что делаешь.»",author:"— Стив Джобс"},
+            {text:"«Будущее принадлежит тем, кто верит в красоту своих мечтаний.»",author:"— Элеонора Рузвельт"},
+            {text:"«Успех — это способность идти от поражения к поражению, не теряя энтузиазма.»",author:"— Уинстон Черчилль"}
+        ];
+        let lastQuoteIdx=-1;
+        function showNewQuote(){
+            let idx; do{ idx=Math.floor(Math.random()*quotes.length); } while(idx===lastQuoteIdx);
+            lastQuoteIdx=idx;
+            const card = document.getElementById('quoteCard');
+            card.style.transform = 'scale(0.95)';
+            card.style.opacity = '0.5';
+            setTimeout(() => {
+                document.getElementById('quoteText').textContent=quotes[idx].text;
+                document.getElementById('quoteAuthor').textContent=quotes[idx].author;
+                card.style.transform = 'scale(1)';
+                card.style.opacity = '1';
+            }, 200);
+        }
+
+        document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeChatFullscreen(); });
+        updateTimerDisplay();
+    </script>
+</body>
+</html>
